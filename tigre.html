@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tigres</title>
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+
+    background:
+    repeating-linear-gradient(
+        -45deg,
+        #0a0a0a,
+        #0a0a0a 35px,
+        #c95f00 35px,
+        #c95f00 70px
+    );
+}
+
+/* ESCURECER FUNDO */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.45);
+
+    z-index:-1;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+
+    padding:70px 20px;
+
+    background:rgba(0,0,0,0.75);
+
+    backdrop-filter:blur(5px);
+}
+
+header h1{
+    font-size:60px;
+
+    margin-top:10px;
+}
+
+header p{
+    font-size:24px;
+}
+
+
+/* CONTAINER */
+.container{
+    width:90%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:40px 0;
+}
+
+/* FOTO */
+.foto-tigre{
+    width:90%;
+
+    max-width:850px;
+
+    margin:50px auto;
+
+    padding:25px;
+
+    background:rgba(0,0,0,0.70);
+
+    border-radius:25px;
+
+    box-shadow:0 5px 25px rgba(0,0,0,0.5);
+
+    text-align:center;
+}
+
+.foto-tigre img{
+    width:100%;
+
+    max-width:700px;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* BLOCO TEXTO */
+.texto{
+    background:black;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:0 5px 20px black;
+
+    margin-bottom:40px;
+}
+
+.texto h2{
+    text-align:center;
+
+    font-size:42px;
+
+    margin-bottom:30px;
+}
+
+.texto p{
+    font-size:24px;
+
+    line-height:1.9;
+
+    margin-bottom:25px;
+}
+
+/* CURIOSIDADES */
+.lista{
+    background:rgb(255, 72, 27);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+
+    margin-bottom:40px;
+}
+
+.lista h2{
+    text-align:center;
+
+    font-size:40px;
+
+    margin-bottom:30px;
+}
+
+.lista ul{
+    font-size:24px;
+
+    line-height:2;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+
+    padding:30px;
+
+    background:rgba(0,0,0,0.75);
+
+    font-size:20px;
+}
+/* BOTÃO HAMBÚRGUER */
+.menu-btn{
+    font-size:40px;
+    cursor:pointer;
+    padding:15px;
+    position:fixed;
+    top:10px;
+    left:10px;
+    z-index:1001;
+    color:white;
+}
+
+/* MENU */
+.menu{
+    position:fixed;
+    top:0;
+    left:-250px;
+    width:220px;
+    height:100%;
+    background:#333;
+    padding-top:80px;
+    transition:0.4s;
+    z-index:1000;
+    box-shadow:5px 0 15px rgba(0,0,0,0.3);
+}
+
+.menu a{
+    display:block;
+    color:white;
+    padding:15px 25px;
+    text-decoration:none;
+    font-size:22px;
+}
+
+.menu a:hover{
+    background:#555;
+}
+
+.menu.show{
+    left:0;
+}
+.menu a:last-child{
+    margin-top:430px;
+}
+
+/* CONTAINER */
+.leviata-container{
+    position:relative;
+
+    width:320px;
+    height:320px;
+
+    margin:100px auto;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+}
+
+/* LINK */
+.leviata-container a{
+    text-decoration:none;
+
+    position:relative;
+
+    width:320px;
+    height:320px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+}
+
+/* BOTÃO */
+.misterio-btn{
+    position:absolute;
+
+    padding:25px 60px;
+
+    font-size:45px;
+
+    border:none;
+
+    border-radius:20px;
+
+    background:black;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:0.5s;
+
+    z-index:2;
+}
+
+/* IMAGEM */
+.leviata-img{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%) scale(0.9);
+
+    width:320px;
+
+    border-radius:20px;
+
+    opacity:0;
+
+    transition:0.6s;
+
+    filter:
+    brightness(1.2)
+    drop-shadow(0 0 20px cyan);
+}
+
+/* HOVER BOTÃO */
+.leviata-container:hover .misterio-btn{
+
+    opacity:0;
+
+    transform:scale(0.7);
+}
+
+/* HOVER IMAGEM */
+.leviata-container:hover .leviata-img{
+
+    opacity:1;
+
+    transform:translate(-50%, -50%) scale(1);
+
+    animation:raios 0.2s infinite;
+}
+
+/* RAIOS */
+@keyframes raios{
+
+    0%{
+        filter:
+        brightness(1)
+        drop-shadow(0 0 15px cyan);
+    }
+
+    50%{
+        filter:
+        brightness(2)
+        drop-shadow(0 0 35px white);
+    }
+
+    100%{
+        filter:
+        brightness(1)
+        drop-shadow(0 0 15px cyan);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+  <div class="menu-btn" onclick="toggleMenu()">
+☰
+</div>
+
+<div id="menu" class="menu">
+    <a href="patos.html">🦆 Patos</a>
+    <a href="capivara.html">🦫 Capivaras</a>
+    <a href="tigre.html">🐯 Tigres</a>
+    <a href="leviata.html"> ???</a>
+</div>
+
+<header>
+
+    <h1>🐯 Mundo dos Tigres</h1>
+
+    <p>Conheça um dos felinos mais incríveis do planeta.</p>
+
+</header>
+
+<div class="container">
+
+    <!-- FOTO -->
+    <div class="foto-tigre">
+
+        <img src="bengal-tiger-8013012_1280.jpg" alt="Tigre">
+
+    </div>
+
+    <!-- TEXTO -->
+    <section class="texto">
+
+        <h2>🌍 Sobre os Tigres</h2>
+
+        <p>
+            Os tigres são os maiores felinos do mundo e são conhecidos
+            por sua enorme força, velocidade e aparência marcante.
+            Suas listras ajudam na camuflagem dentro das florestas,
+            permitindo que eles se aproximem silenciosamente das presas.
+        </p>
+
+        <p>
+            Esses animais vivem principalmente na Ásia e podem ser encontrados
+            em florestas, regiões montanhosas e áreas próximas de rios.
+            Cada tigre possui um padrão de listras único, como se fosse
+            uma impressão digital.
+        </p>
+
+        <p>
+            Tigres são excelentes nadadores e gostam muito de água.
+            Diferente de muitos outros felinos, eles frequentemente entram
+            em rios e lagos para se refrescar ou até caçar.
+        </p>
+
+        <p>
+            Sua alimentação é baseada em carne e eles conseguem caçar
+            animais muito maiores que eles graças à força da mandíbula
+            e à habilidade de ataque silencioso.
+        </p>
+
+        <p>
+            Atualmente várias espécies de tigres estão ameaçadas de extinção
+            devido à caça ilegal e ao desmatamento. Projetos ambientais
+            ajudam a preservar esses animais e proteger seus habitats naturais.
+        </p>
+
+    </section>
+
+    <!-- CURIOSIDADES -->
+    <section class="lista">
+
+        <h2>🔥 Curiosidades</h2>
+
+        <ul>
+
+            <li>🐯 Cada tigre possui listras únicas.</li>
+
+            <li>🌊 Tigres adoram nadar.</li>
+
+            <li>👀 Possuem excelente visão noturna.</li>
+
+            <li>⚡ Conseguem correr a mais de 60 km/h.</li>
+
+            <li>🦴 O rugido pode ser ouvido a quilômetros.</li>
+
+            <li>🌙 São animais principalmente solitários.</li>
+
+            <li>🔥 Um tigre adulto pode pesar mais de 300 kg.</li>
+
+        </ul>
+
+    </section>
+
+</div>
+
+<footer>
+
+    Site sobre Tigres 🐯
+
+</footer>
+
+<script>
+    function toggleMenu(){
+        document.getElementById("menu").classList.toggle("show");
+    }
+</script>
+    <div class="leviata-container">
+
+    <a href="leviata.html">
+
+        <button class="misterio-btn">???</button>
+
+        <img src="maxresdefault.jpg" alt="Leviatã" class="leviata-img">
+
+        <div class="raios"></div>
+
+    </a>
+</div>
+</body>
+</html>

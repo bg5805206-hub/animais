@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Curiosidades sobre Patos</title>
+
+<style>
+
+body{
+    font-size: 22px;
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f5fbff;
+}
+
+/* BOTÃO HAMBÚRGUER */
+.menu-btn{
+    font-size:40px;
+    cursor:pointer;
+    padding:15px;
+    position:fixed;
+    top:10px;
+    left:10px;
+    z-index:1001;
+    color:white;
+}
+
+/* MENU */
+.menu{
+    position:fixed;
+    top:0;
+    left:-250px;
+    width:220px;
+    height:100%;
+    background:#333;
+    padding-top:80px;
+    transition:0.4s;
+    z-index:1000;
+    box-shadow:5px 0 15px rgba(0,0,0,0.3);
+}
+
+.menu a{
+    display:block;
+    color:white;
+    padding:15px 25px;
+    text-decoration:none;
+    font-size:22px;
+}
+
+.menu a:hover{
+    background:#555;
+}
+
+.menu.show{
+    left:0;
+}
+
+/* TOPO */
+header{
+    background:#6ec6ff;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+/* ONDA */
+.wave{
+    position:relative;
+    background:#6ec6ff;
+    height:80px;
+}
+
+.wave::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:80px;
+    background:
+    radial-gradient(circle at 50% 0,
+    transparent 25px,
+    #f5fbff 26px);
+    background-size:80px 80px;
+}
+
+/* CARDS */
+.container{
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+    font-size: 22px;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    color:#2196f3;
+}
+
+/* TÍTULO */
+#sim{
+    text-align:center;
+    color:#2196f3;
+    margin-top:40px;
+    font-size:40px;
+}
+
+/* IMAGEM + TEXTO */
+.curiosidade{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    margin:40px;
+    flex-wrap:wrap;
+}
+
+.curiosidade img{
+    width:300px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.curiosidade .card{
+    flex:1;
+    min-width:250px;
+}
+.paragrafo-patos{
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    line-height: 1.8;
+    font-size: 22px;
+    text-align:center;
+}
+.botao-capivara{
+    text-align:center;
+    margin:50px 0;
+}
+
+.botao-capivara button{
+    padding:15px 30px;
+    font-size:22px;
+    border:none;
+    border-radius:12px;
+    background:#2196f3;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.botao-capivara button:hover{
+    background:#1976d2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu-btn" onclick="toggleMenu()">
+☰
+</div>
+
+<div id="menu" class="menu">
+    <a href="patos.html">🦆 Patos</a>
+    <a href="capivara.html">🦫 Capivaras</a>
+    <a href="tigre.html">🐯 Tigres</a>
+    
+</div>
+
+<!-- TOPO -->
+<header>
+    <h1>🦆 Curiosidades sobre Patos</h1>
+    <p>Descubra fatos incríveis sobre essas aves!</p>
+</header>
+
+<div class="wave"></div>
+
+<!-- CARDS -->
+<section class="container">
+
+    <div class="card">
+        <h2>🌊 Nadadores</h2>
+        <p>Patos conseguem nadar poucas horas após nascer.</p>
+    </div>
+
+    <div class="card">
+        <h2>🪶 Penas</h2>
+        <p>As penas dos patos são impermeáveis naturalmente.</p>
+    </div>
+
+    <div class="card">
+        <h2>✈️ Voo</h2>
+        <p>Alguns patos podem voar acima de 90 km/h.</p>
+    </div>
+
+</section>
+
+<h2 id="sim">🦆 VOCÊ SABIA?</h2>
+
+<!-- IMAGEM AO LADO DO TEXTO -->
+<div class="curiosidade">
+
+    <img src="pato.jpg" alt="Pato">
+
+    <div class="card">
+        <h2>👁️ Curiosidade Especial</h2>
+
+        <p>
+            Alguns patos conseguem dormir com um olho aberto para se proteger de predadores.
+            Além disso, certas espécies podem voar a mais de 90 km/h.
+        </p>
+
+        <p>
+            Existem mais de 120 espécies de patos espalhadas pelo mundo e seus filhotes
+            costumam seguir a primeira criatura que veem após nascer.
+        </p>
+    </div>
+
+</div>
+
+<!-- MAIS CURIOSIDADES -->
+<section class="container">
+
+    <div class="card">
+        <p>🌍 Existem mais de 120 espécies de patos espalhadas pelo mundo.</p>
+    </div>
+
+    <div class="card">
+        <p>🐣 Os filhotes costumam seguir a primeira criatura que veem após nascer.</p>
+    </div>
+
+    <div class="card">
+        <p>🦶 As patas dos patos possuem membranas que ajudam na natação.</p>
+    </div>
+
+    <div class="card">
+        <p>🎵 Nem todos os patos fazem o famoso som "quack".</p>
+    </div>
+
+</section>
+
+<script>
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("show");
+}
+
+window.location.href
+
+</script>
+
+<div class="paragrafo-patos">
+<p>
+Os patos são aves aquáticas encontradas em diversas partes do mundo, vivendo em lagos, rios, lagoas e áreas alagadas. Eles são conhecidos por suas patas palmadas, que facilitam a natação, e por suas penas impermeáveis, que os ajudam a permanecer secos mesmo passando grande parte do tempo na água. Além de serem excelentes nadadores, muitas espécies de patos também são ótimas voadoras e realizam longas migrações durante determinadas épocas do ano.
+
+Os patos possuem uma alimentação bastante variada, podendo consumir sementes, plantas aquáticas, insetos, pequenos peixes e outros organismos encontrados em seu habitat. Os filhotes, conhecidos como patinhos, costumam seguir a mãe logo após o nascimento e aprendem rapidamente habilidades importantes para a sobrevivência. Graças à sua adaptação a diferentes ambientes e ao seu comportamento curioso, os patos são algumas das aves mais conhecidas e admiradas do planeta.
+</p>
+
+</body>
+</html>

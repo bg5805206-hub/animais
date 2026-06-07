@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leviatã</title>
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+    url("oceano.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* RAIOS ANIMADOS */
+body::after{
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 120px,
+        rgba(0,195,255,0.08) 130px,
+        transparent 140px
+    );
+
+    animation:raios 0.25s linear infinite;
+
+    z-index:-1;
+}
+@keyframes raios{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(40px);
+    }
+}
+
+/* MENU */
+.menu-btn{
+    font-size:40px;
+    cursor:pointer;
+    padding:15px;
+
+    position:fixed;
+
+    top:10px;
+    left:10px;
+
+    z-index:1001;
+
+    color:white;
+}
+
+.menu{
+    position:fixed;
+
+    top:0;
+    left:-250px;
+
+    width:220px;
+    height:100%;
+
+    background:#04131f;
+
+    padding-top:80px;
+
+    transition:0.4s;
+
+    z-index:1000;
+
+    box-shadow:5px 0 15px rgba(0,0,0,0.5);
+}
+
+.menu a{
+    display:block;
+
+    color:white;
+
+    padding:15px 25px;
+
+    text-decoration:none;
+
+    font-size:22px;
+}
+
+.menu a:hover{
+    background:#0b2b42;
+}
+
+.menu.show{
+    left:0;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+
+    padding:100px 20px;
+
+    background:rgba(0,0,0,0.55);
+
+    backdrop-filter:blur(5px);
+}
+
+header h1{
+    font-size:70px;
+
+    margin-bottom:15px;
+
+    text-shadow:0 0 20px cyan;
+}
+
+header p{
+    font-size:28px;
+}
+
+/* VERSÍCULO */
+.versiculo{
+    width:90%;
+    max-width:1000px;
+
+    margin:60px auto;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(0,0,0,0.7);
+
+    box-shadow:0 0 25px rgba(0,195,255,0.4);
+
+    text-align:center;
+}
+
+.versiculo h2{
+    font-size:42px;
+
+    margin-bottom:25px;
+}
+
+.versiculo p{
+    font-size:28px;
+
+    line-height:1.8;
+
+    font-style:italic;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1200px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(300px,1fr));
+
+    gap:30px;
+
+    padding-bottom:60px;
+}
+
+/* CARDS */
+.card{
+    background:rgba(0,0,0,0.75);
+
+    padding:35px;
+
+    border-radius:25px;
+
+    backdrop-filter:blur(5px);
+
+    transition:0.4s;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+
+    box-shadow:0 0 25px cyan;
+}
+
+.card h2{
+    font-size:34px;
+
+    margin-bottom:20px;
+
+    color:#59d8ff;
+}
+
+.card p{
+    font-size:23px;
+
+    line-height:1.8;
+}
+
+/* IMAGEM */
+.imagem{
+    text-align:center;
+
+    margin:60px 0;
+}
+
+.imagem img{
+    width:90%;
+    max-width:700px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 25px cyan,
+    0 0 50px rgba(0,195,255,0.5);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+
+    padding:35px;
+
+    background:rgba(0,0,0,0.7);
+
+    font-size:22px;
+}
+.versiculo-completo
+.versiculo-completo{
+
+    width:90%;
+    max-width:1100px;
+
+    margin:70px auto;
+
+    padding:50px;
+
+    background:rgba(0,0,0,0.82);
+
+    border-radius:30px;
+
+    box-shadow:
+    0 0 30px rgba(0,195,255,0.3);
+
+    backdrop-filter:blur(4px);
+
+    text-align:center;
+}
+
+.versiculo-completo h2{
+
+    font-size:48px;
+
+    margin-bottom:35px;
+
+    color:#6fe6ff;
+
+    text-shadow:0 0 15px cyan;
+}
+
+.versiculo-completo p{
+
+    font-size:28px;
+
+    line-height:2.1;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu-btn" onclick="toggleMenu()">
+☰
+</div>
+
+<div id="menu" class="menu">
+
+    <a href="patos.html">🦆 Patos</a>
+
+    <a href="capivara.html">🦫 Capivaras</a>
+
+    <a href="tigre.html">🐯 Tigres</a>
+
+    <a href="leviata.html">🌊 Leviatã</a>
+
+</div>
+
+<!-- HEADER -->
+<header>
+
+    <h1>🌊 O Leviatã</h1>
+
+    <p>A criatura lendária mencionada na Bíblia.</p>
+
+</header>
+
+<!-- IMAGEM -->
+<div class="imagem">
+
+    <img src="ChatGPT Image 6 de jun. de 2026, 11_57_50.png" alt="Leviatã">
+
+</div>
+
+<!-- VERSÍCULO -->
+<section class="versiculo">
+
+    <h2>📖 Jó 41:1</h2>
+
+    <p>
+        "Poderás tirar com anzol o Leviatã,
+        ou ligarás a sua língua com uma corda?"
+    </p>
+
+</section>
+
+<!-- CARDS -->
+<section class="container">
+
+    <div class="card">
+
+        <h2>🌊 Criatura do Oceano</h2>
+
+        <p>
+            O Leviatã é descrito na Bíblia como uma criatura gigantesca
+            e extremamente poderosa associada ao mar e às profundezas.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>⚡ Poder e Medo</h2>
+
+        <p>
+            Diversos textos bíblicos descrevem o Leviatã como um ser
+            impossível de derrotar pelos homens comuns.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🐉 Aparência</h2>
+
+        <p>
+            Muitas interpretações retratam o Leviatã como um enorme
+            monstro marinho semelhante a uma serpente ou dragão.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🌩️ Simbolismo</h2>
+
+        <p>
+            Em algumas interpretações religiosas, o Leviatã representa
+            o caos, a força da natureza e o poder divino.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🔥 Mistério</h2>
+
+        <p>
+            Até hoje o Leviatã desperta curiosidade em filmes,
+            jogos, histórias e teorias envolvendo criaturas antigas.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🌌 Lenda Bíblica</h2>
+
+        <p>
+            O Leviatã se tornou uma das criaturas mais famosas da Bíblia
+            e continua sendo símbolo de mistério e grandiosidade.
+        </p>
+
+    </div>
+
+</section>
+<section class="versiculo-completo">
+
+    <h2>📖 Jó 41</h2>
+
+    <p>
+        “Poderás tirar com anzol o Leviatã,
+        ou ligarás a sua língua com uma corda?
+
+        Podes pôr uma corda no seu nariz,
+        ou traspassar com um gancho a sua queixada?
+
+        Multiplicará as súplicas para contigo,
+        ou brandamente te falará?
+
+        Fará ele concertos contigo,
+        ou o tomarás por servo para sempre?
+
+        Brincarás com ele como se fora um pássaro,
+        ou o prenderás para tuas meninas?
+
+        Poderão os teus companheiros fazer dele um banquete,
+        ou reparti-lo entre os negociantes?
+
+        Encherás a sua pele de ganchos,
+        ou a sua cabeça com arpões de pescadores?
+
+        Põe a tua mão sobre ele;
+        lembra-te da peleja e nunca mais tal intentarás.”
+    </p>
+
+</section>
+<footer>
+
+    Site sobre o Leviatã 🌊⚡
+
+</footer>
+
+<script>
+
+function toggleMenu(){
+
+    document.getElementById("menu")
+    .classList.toggle("show");
+}
+
+</script>
+
+</body>
+</html>

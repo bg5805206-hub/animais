@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: antiquewhite;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 10px 0;
+            border: 1px solid #ebe1e1;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: rgb(77, 136, 18);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Login</h1>
+        <h2>Contato</h2>
+
+        <form id="contactform">
+
+            <div class="form-group">
+                <label for="name">Nome</label>
+                <input type="text" id="name">
+                <small class="error" id="nameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email">
+                <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Assunto</label>
+                <input type="text" id="subject">
+                <small class="error" id="subjectError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Mensagem</label>
+                <textarea id="message"></textarea>
+                <small class="error" id="messageError"></small>
+            </div>
+
+            <button type="submit">Enviar</button>
+
+            <div id="formMessage"></div>
+        </form>
+    </div>
+<script>
+
+document.getElementById('contactform').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // limpar erros
+    document.querySelectorAll('.error').forEach(function(error) {
+        error.textContent = '';
+        error.style.display = 'none';
+    });
+
+    document.getElementById('formMessage').textContent = '';
+
+    let hasError = false;
+
+    const name = document.getElementById('name').value.trim();
+    if (name === '') {
+        document.getElementById('nameError').textContent = 'Por favor, insira seu nome';
+        document.getElementById('nameError').style.display = 'block';
+        hasError = true;
+    }
+
+    const email = document.getElementById('email').value.trim();
+    if (email === '') {
+        document.getElementById('emailError').textContent = 'Por favor, insira seu email';
+        document.getElementById('emailError').style.display = 'block';
+        hasError = true;
+    } else if (!validateEmail(email)) {
+        document.getElementById('emailError').textContent = 'Email inválido';
+        document.getElementById('emailError').style.display = 'block';
+        hasError = true;
+    }
+
+    const subject = document.getElementById('subject').value.trim();
+    if (subject === '') {
+        document.getElementById('subjectError').textContent = 'Por favor, insira o assunto';
+        document.getElementById('subjectError').style.display = 'block';
+        hasError = true;
+    }
+
+    const message = document.getElementById('message').value.trim();
+    if (message === '') {
+        document.getElementById('messageError').textContent = 'Por favor, escreva uma mensagem';
+        document.getElementById('messageError').style.display = 'block';
+        hasError = true;
+    }
+
+    // SE NÃO TIVER ERRO
+    if (!hasError) {
+
+        document.getElementById('formMessage').textContent =
+        'Formulário enviado com sucesso!';
+
+        // REDIRECIONA
+        window.location.href = "patos.html";
+    }
+});
+
+// validar email
+function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Capivaras</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+
+    /* FUNDO COM LISTRAS */
+    background:
+    repeating-linear-gradient(
+        45deg,
+        #6b4f3a,
+        #6b4f3a 40px,
+        #7d5b43 40px,
+        #7d5b43 80px
+    );
+}
+
+/* TOPO */
+header{
+    text-align:center;
+    padding:70px 20px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(3px);
+}
+
+header h1{
+    font-size:55px;
+}
+
+header p{
+    font-size:24px;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* CARDS */
+.card{
+    background:rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:30px;
+    backdrop-filter:blur(5px);
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.02);
+}
+
+.card h2{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.card p{
+    font-size:22px;
+    line-height:1.7;
+}
+
+/* IMAGEM */
+.capivara-img{
+    text-align:center;
+    margin:40px 0;
+}
+
+.capivara-img img{
+    width:350px;
+    max-width:90%;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.menu-btn{
+    font-size:40px;
+    cursor:pointer;
+    padding:15px;
+    position:fixed;
+    top:10px;
+    left:10px;
+    z-index:1001;
+    color:white;
+}
+
+/* MENU */
+.menu{
+    position:fixed;
+    top:0;
+    left:-250px;
+    width:220px;
+    height:100%;
+    background:#333;
+    padding-top:80px;
+    transition:0.4s;
+    z-index:1000;
+    box-shadow:5px 0 15px rgba(0,0,0,0.3);
+}
+
+.menu a{
+    display:block;
+    color:white;
+    padding:15px 25px;
+    text-decoration:none;
+    font-size:22px;
+}
+
+.menu a:hover{
+    background:#555;
+}
+
+.menu.show{
+    left:0;
+}
+
+/* RODAPÉ */
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.4);
+    font-size:20px;
+}
+.texto-capivara{
+    width:90%;
+    max-width:1000px;
+    margin:60px auto;
+    background:rgba(255,255,255,0.12);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(5px);
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.texto-capivara h2{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:30px;
+}
+
+.texto-capivara p{
+    font-size:24px;
+    line-height:1.9;
+    margin-bottom:25px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="menu-btn" onclick="toggleMenu()">
+☰
+</div>
+
+<div id="menu" class="menu">
+    <a href="patos.html">🦆 Patos</a>
+    <a href="capivara.html">🦫 Capivaras</a>
+    <a href="tigre.html">🐯 Tigres</a>
+    
+</div>
+
+
+<div class="container">
+
+    <div class="capivara-img">
+
+        <img src="Onde-ver-as-capivaras-em-curitiba-1.png" alt="Capivara">
+
+    </div>
+
+    <div class="card">
+
+        <h2>🌿 O que são?</h2>
+
+        <p>
+        As capivaras são os maiores roedores do mundo e vivem próximas
+        de rios, lagos e áreas alagadas. Elas são animais muito calmos,
+        sociáveis e costumam viver em grupos.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🏊 Excelente nadadora</h2>
+
+        <p>
+        As capivaras adoram água e conseguem nadar muito bem.
+        Seus pés possuem pequenas membranas que ajudam na locomoção.
+        Elas também conseguem ficar vários minutos submersas.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🍃 Alimentação</h2>
+
+        <p>
+        A alimentação das capivaras é baseada principalmente em capim,
+        folhas, plantas aquáticas e frutas. Elas passam grande parte
+        do dia se alimentando.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🌎 Habitat</h2>
+
+        <p>
+        As capivaras vivem em diversos países da América do Sul,
+        incluindo o Brasil. Elas são encontradas em parques,
+        rios e áreas rurais.
+        </p>
+
+    </div>
+
+
+</div>
+<section class="texto-capivara"> <h2>🦫 Mais sobre as Capivaras</h2>
+     <p> As capivaras são animais extremamente sociáveis e normalmente vivem em grupos que podem ter mais de 20 indivíduos. Esses grupos ajudam na proteção contra predadores, já que enquanto algumas descansam, outras permanecem alertas observando o ambiente. </p> 
+     <p> Apesar do tamanho grande, as capivaras são animais tranquilos e raramente apresentam comportamento agressivo. Elas passam boa parte do tempo próximas da água porque isso ajuda a regular a temperatura do corpo e também funciona como proteção em situações de perigo. </p>
+      <p> A água é muito importante para a sobrevivência das capivaras. Quando sentem ameaça, elas conseguem mergulhar rapidamente e permanecer submersas por alguns minutos. Seus olhos, nariz e orelhas ficam posicionados na parte superior da cabeça, permitindo observar o ambiente mesmo dentro da água. </p>
+       <p> As capivaras possuem dentes fortes que nunca param de crescer. Por isso, elas precisam roer plantas constantemente para desgastar os dentes naturalmente. Sua alimentação é baseada principalmente em capim, folhas e vegetação aquática. </p> <p> No Brasil, as capivaras podem ser encontradas em várias regiões, principalmente perto de rios, lagos e parques urbanos. Em algumas cidades elas acabaram se tornando muito conhecidas pela convivência próxima com as pessoas. </p> <p> Além de serem ótimas nadadoras, as capivaras também conseguem correr rapidamente quando necessário. Mesmo sendo animais calmos, elas possuem bastante força e agilidade para escapar de predadores naturais. </p> 
+    </section>
+<footer>
+
+    Site sobre capivaras 🦫
+
+</footer>
+<script>
+
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("show");
+}
+
+</script>
+</body>
+</html>
